@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ítalo Araújo — Gestor de Marketing</title>
+  <meta name="description"
+    content="Ítalo Araújo, Gestor de Marketing especializado em tráfego pago, estratégia digital e conversão." />
+  <meta name="theme-color" content="#060608" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ítalo Araújo — Gestor de Marketing" />
+  <meta property="og:description" content="Estratégia que transforma atenção em lucro." />
+  <meta property="og:type" content="website" />
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23e8ff00'/><stop offset='100%25' stop-color='%23aacc00'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='%230a0a0a'/><text x='50%25' y='58%25' font-family='Georgia,serif' font-weight='900' font-size='38' text-anchor='middle' dominant-baseline='middle' fill='url(%23g)'>IA</text></svg>" />
+
+  <!-- FONTS: Preconnect + Display swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet" />
+  </noscript>
+
+  <!-- CSS MODULAR -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/services.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- THREE.JS: carregado antes do main.js mas não bloqueia render -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ========== PAGE LOADER ========== -->
+  <div class="page-loader" id="js-page-loader" role="status" aria-label="Carregando...">
+    <div class="page-loader__inner">
+      <div class="page-loader__logo">IA<span>.</span></div>
+      <div class="page-loader__bar">
+        <div class="page-loader__fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="cursor" id="js-cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="js-cursor-follower" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" stroke="rgba(232,255,0,0.5)" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div id="js-progress-bar" aria-hidden="true"></div>
+
+  <!-- ========== NAV ========== -->
+  <nav class="nav" id="js-nav" aria-label="Navegação principal">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo" aria-label="Ítalo Araújo - Início">
+        <span class="nav__logo-ia">IA</span><span class="nav__logo-dot">.</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#about" class="nav__link" data-text="Sobre">Sobre</a></li>
+        <li><a href="#services" class="nav__link" data-text="Serviços">Serviços</a></li>
+        <li><a href="#results" class="nav__link" data-text="Resultados">Resultados</a></li>
+        <li>
+          <a href="#contact" class="nav__cta">
+            <span>Falar agora</span>
+            <svg viewBox="0 0 16 16" fill="none" width="12" height="12" aria-hidden="true">
+              <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <button class="nav__burger" id="js-nav-burger" aria-label="Abrir menu" aria-expanded="false"
+        aria-controls="js-nav-mobile">
+        <div class="nav__burger-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+    </div>
+
+    <div class="nav__mobile" id="js-nav-mobile" role="navigation" aria-label="Menu mobile">
+      <a href="#about">Sobre</a>
+      <a href="#services">Serviços</a>
+      <a href="#results">Resultados</a>
+      <a href="#contact" class="nav__mobile-cta">Falar agora →</a>
+    </div>
+  </nav>
+
+  <!-- ========================================
+       HERO
+       ======================================== -->
+  <section class="hero" id="hero" aria-label="Apresentação">
+    <canvas class="hero__canvas" id="js-hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <div class="hero__split">
+
+      <!-- Painel Esquerdo -->
+      <div class="hero__panel hero__panel--left" aria-hidden="true">
+        <div class="hero__panel-wrap" id="js-panel-left">
+          <div class="hero__panel-fallback">
+            <span>ÍTALO</span>
+          </div>
+          <div class="hero__panel-photo" style="background-image: url('assets/images/italo3.webp');" role="img"
+            aria-label="Foto de Ítalo Araújo"></div>
+          <!-- Aberração cromática -->
+          <div class="hero__chroma-wrap">
+            <div class="hero__chroma-r"></div>
+            <div class="hero__chroma-b"></div>
+          </div>
+          <div class="hero__overlay--left"></div>
+          <div class="hero__scanline"></div>
+        </div>
+        <!-- Nome vertical -->
+        <span class="hero__panel-name">Ítalo</span>
+        <!-- Badge ROI -->
+        <div class="hero__badge hero__badge--roi">
+          <div class="hero__badge-icon" aria-hidden="true">📈</div>
+          <div class="hero__badge-content">
+            <span class="hero__badge-num">300%</span>
+            <span class="hero__badge-label">ROI Médio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centro -->
+      <div class="hero__center">
+        <!-- Logo -->
+        <div class="hero__logo-wrap" id="js-hero-logo">
+          <div class="hero__logo-img" style="background-image: url('assets/images/logoIA.webp');" role="img"
+            aria-label="Logo Ítalo Araújo">
+            <div class="hero__logo-fallback" aria-hidden="true">
+              <span class="hero__logo-text">IA</span>
+              <span class="hero__logo-dot">.</span>
+            </div>
+          </div>
+          <div class="hero__logo-ring hero__logo-ring--1" aria-hidden="true"></div>
+          <div class="hero__logo-ring hero__logo-ring--2" aria-hidden="true"></div>
+        </div>
+
+        <!-- Tag -->
+        <div class="hero__tag eyebrow reveal-up" aria-label="Especialidade">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Marketing Estratégico</span>
+        </div>
+
+        <!-- Título -->
+        <h1 class="hero__title">
+          <span class="hero__title-line reveal-up" data-delay="0.05">Transformando</span>
+          <span class="hero__title-line hero__title-line--accent reveal-up" data-delay="0.12">
+            <span class="glitch" data-text="atenção">atenção</span>
+          </span>
+          <span class="hero__title-line reveal-up" data-delay="0.19">em <em>lucro</em></span>
+        </h1>
+
+        <p class="hero__sub reveal-up" data-delay="0.26">
+          <strong>Ítalo Araújo</strong>
+          <span class="hero__sub-sep">·</span>
+          Gestor de Marketing
+          <span class="hero__sub-sep">·</span>
+          Estratégia que converte
+        </p>
+
+        <div class="hero__actions reveal-up" data-delay="0.34">
+          <a href="#contact" class="btn btn--primary">
+            <span>Quero crescer</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#results" class="btn btn--ghost">Ver resultados</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero__stats reveal-up" data-delay="0.42">
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="300">0</span><span class="hero__stat-sym">%</span>
+            <span class="hero__stat-label">ROI médio</span>
+          </div>
+          <div class="hero__stat-sep" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="150">0</span><span class="hero__stat-sym">+</span>
+            <span class="hero__stat-label">Leads gerados</span>
+          </div>
+          <div class="hero__stat-sep" aria-hidden="true"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-num" data-count="2">0</span><span class="hero__stat-sym">+</span>
+            <span class="hero__stat-label">Anos de exp.</span>
+          </div>
+        </div>
+      </div><!-- /hero__center -->
+
+      <!-- Painel Direito -->
+      <div class="hero__panel hero__panel--right" aria-hidden="true">
+        <div class="hero__panel-wrap" id="js-panel-right">
+          <div class="hero__panel-fallback">
+            <span>ARAÚJO</span>
+          </div>
+          <div class="hero__panel-photo" style="background-image: url('assets/images/italo2.webp');" role="img"
+            aria-label="Foto de Ítalo Araújo"></div>
+          <!-- Aberração cromática -->
+          <div class="hero__chroma-wrap">
+            <div class="hero__chroma-r"></div>
+            <div class="hero__chroma-b"></div>
+          </div>
+          <div class="hero__overlay--right"></div>
+          <div class="hero__scanline"></div>
+        </div>
+        <!-- Nome vertical -->
+        <span class="hero__panel-name">Araújo</span>
+        <!-- Badge disponível -->
+        <div class="hero__badge hero__badge--avail">
+          <div class="pulse-dot pulse-dot--green" aria-hidden="true"></div>
+          <span>Disponível para projetos</span>
+        </div>
+      </div>
+
+    </div><!-- /hero__split -->
+
+    <!-- Scroll cue -->
+    <div class="hero__scroll-cue" aria-hidden="true">
+      <div class="hero__scroll-track">
+        <div class="hero__scroll-thumb"></div>
+      </div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ========================================
+       PROBLEMA
+       ======================================== -->
+  <section class="problem section" id="problem">
+    <div class="container">
+      <div class="eyebrow reveal-up">
+        <span class="eyebrow__icon" aria-hidden="true">💀</span>
+        <span>O problema</span>
+      </div>
+      <h2 class="section-title reveal-up">Seu negócio está<br><span class="accent">sangrando dinheiro</span></h2>
+      <p class="section-sub reveal-up">Reconhece alguma dessas situações?</p>
+
+      <div class="pain-grid">
+
+        <article class="pain-card reveal-up" data-delay="0.05">
+          <div class="pain-card__top">
+            <div class="pain-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"
+                aria-hidden="true">
+                <path d="M3 3l18 18M13.5 6.5a4.5 4.5 0 11-3.5 7.3" />
+                <path d="M6.5 6.5C4.3 8.3 3 10.9 3 14a9 9 0 009 9 9 9 0 005.5-1.9" />
+              </svg>
+            </div>
+            <span class="pain-card__num">01</span>
+          </div>
+          <span class="pain-card__num-big" aria-hidden="true">01</span>
+          <h3>Sem visibilidade online</h3>
+          <p>Você existe, mas ninguém te encontra. Concorrentes aparecem antes de você em todo lugar.</p>
+        </article>
+
+        <article class="pain-card reveal-up" data-delay="0.1">
+          <div class="pain-card__top">
+            <div class="pain-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"
+                aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+              </svg>
+            </div>
+            <span class="pain-card__num">02</span>
+          </div>
+          <span class="pain-card__num-big" aria-hidden="true">02</span>
+          <h3>Dinheiro jogado fora</h3>
+          <p>Investe em anúncios sem retorno. Cada real gasto parece ir para o ralo sem resultado.</p>
+        </article>
+
+        <article class="pain-card reveal-up" data-delay="0.15">
+          <div class="pain-card__top">
+            <div class="pain-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"
+                aria-hidden="true">
+                <path d="M2 20h20M4 20V10l8-8 8 8v10M10 20v-5h4v5" />
+              </svg>
+            </div>
+            <span class="pain-card__num">03</span>
+          </div>
+          <span class="pain-card__num-big" aria-hidden="true">03</span>
+          <h3>Estratégia inexistente</h3>
+          <p>Você posta nas redes, mas sem plano. Não sabe o que funciona nem como medir resultado.</p>
+        </article>
+
+        <article class="pain-card reveal-up" data-delay="0.2">
+          <div class="pain-card__top">
+            <div class="pain-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <span class="pain-card__num">04</span>
+          </div>
+          <span class="pain-card__num-big" aria-hidden="true">04</span>
+          <h3>Sem tempo para escalar</h3>
+          <p>Você cuida de tudo sozinho. Marketing fica em segundo plano enquanto o negócio estagna.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SOLUÇÃO
+       ======================================== -->
+  <section class="solution section" id="solution">
+    <div class="container">
+      <div class="solution__inner">
+        <div class="solution__text">
+          <div class="eyebrow reveal-up">
+            <span class="eyebrow__icon" aria-hidden="true">⚡</span>
+            <span>A virada</span>
+          </div>
+          <h2 class="section-title reveal-up">Aqui começa a<br><span class="accent">transformação</span></h2>
+          <p class="solution__desc reveal-up">
+            Não sou mais um "gestor de tráfego". Sou o estrategista que vai pegar o seu negócio, entender o seu mercado
+            e montar a máquina certa para escalar com consistência.
+          </p>
+
+          <ul class="solution__list" role="list">
+            <li class="solution__item reveal-up" data-delay="0.08">
+              <div class="solution__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" width="12" aria-hidden="true">
+                  <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <strong>Diagnóstico completo</strong>
+                <span>Analisamos o que está travando seu crescimento</span>
+              </div>
+            </li>
+            <li class="solution__item reveal-up" data-delay="0.15">
+              <div class="solution__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" width="12" aria-hidden="true">
+                  <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <strong>Estratégia personalizada</strong>
+                <span>Sem fórmulas prontas. Cada negócio é único</span>
+              </div>
+            </li>
+            <li class="solution__item reveal-up" data-delay="0.22">
+              <div class="solution__check" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" width="12" aria-hidden="true">
+                  <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <strong>Execução e resultados</strong>
+                <span>Tráfego qualificado convertendo em vendas reais</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Funil interativo -->
+        <div class="funnel-card reveal-right" id="js-funnel" data-delay="0.1">
+          <div class="funnel-card__header">
+            <span class="funnel-card__title">Funil de Conversão</span>
+            <span class="funnel-card__live">
+              <span class="funnel-live-dot" aria-hidden="true"></span>
+              AO VIVO
+            </span>
+          </div>
+
+          <!-- Ticker de atividade -->
+          <div class="funnel-ticker" aria-live="polite">
+            <span class="funnel-ticker__dot" aria-hidden="true"></span>
+            <span class="funnel-ticker__text" id="js-funnel-ticker">Novo lead convertido agora</span>
+          </div>
+
+          <div class="funnel" id="js-funnel-steps">
+
+            <div class="funnel__step" data-step="1" data-pct="100">
+              <div class="funnel__step-left">
+                <span class="funnel__step-icon" aria-hidden="true">📡</span>
+                <div class="funnel__step-info">
+                  <span class="funnel__label">Alcance</span>
+                  <div class="funnel__progress">
+                    <div class="funnel__progress-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="funnel__step-right">
+                <span class="funnel__num" data-final="∞">0</span>
+                <span class="funnel__pct">100%</span>
+              </div>
+            </div>
+
+            <div class="funnel__connector" aria-hidden="true"></div>
+
+            <div class="funnel__step" data-step="2" data-pct="80">
+              <div class="funnel__step-left">
+                <span class="funnel__step-icon" aria-hidden="true">🌐</span>
+                <div class="funnel__step-info">
+                  <span class="funnel__label">Tráfego</span>
+                  <div class="funnel__progress">
+                    <div class="funnel__progress-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="funnel__step-right">
+                <span class="funnel__num" data-final="10k">0</span>
+                <span class="funnel__pct">80%</span>
+              </div>
+            </div>
+
+            <div class="funnel__connector" aria-hidden="true"></div>
+
+            <div class="funnel__step" data-step="3" data-pct="55">
+              <div class="funnel__step-left">
+                <span class="funnel__step-icon" aria-hidden="true">🎯</span>
+                <div class="funnel__step-info">
+                  <span class="funnel__label">Leads</span>
+                  <div class="funnel__progress">
+                    <div class="funnel__progress-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="funnel__step-right">
+                <span class="funnel__num" data-final="1.5k">0</span>
+                <span class="funnel__pct">55%</span>
+              </div>
+            </div>
+
+            <div class="funnel__connector" aria-hidden="true"></div>
+
+            <div class="funnel__step funnel__step--highlight" data-step="4" data-pct="30">
+              <div class="funnel__step-left">
+                <span class="funnel__step-icon" aria-hidden="true">💰</span>
+                <div class="funnel__step-info">
+                  <span class="funnel__label">Vendas</span>
+                  <div class="funnel__progress">
+                    <div class="funnel__progress-fill funnel__progress-fill--accent" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="funnel__step-right">
+                <span class="funnel__num" data-final="300+">0</span>
+                <span class="funnel__pct funnel__pct--accent">30%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ROI total animado -->
+          <div class="funnel-roi">
+            <span class="funnel-roi__label">Retorno gerado</span>
+            <div class="funnel-roi__value">
+              <span class="funnel-roi__prefix">R$</span>
+              <span class="funnel-roi__num" id="js-funnel-roi">0</span>
+              <span class="funnel-roi__suffix">k</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SOBRE
+       ======================================== -->
+  <section class="about section" id="about">
+    <div class="container">
+
+      <div class="eyebrow reveal-up">
+        <span class="eyebrow__icon" aria-hidden="true">👤</span>
+        <span>Quem é Ítalo</span>
+      </div>
+
+      <div class="about__card reveal-up" data-delay="0.08">
+
+        <!-- Foto -->
+        <div class="about__visual">
+          <div class="about__photo-wrap">
+            <div class="about__photo-fallback" aria-hidden="true"><span>IA</span></div>
+            <div class="about__photo" style="background-image: url('assets/images/italo2.webp');" role="img"
+              aria-label="Foto de Ítalo Araújo"></div>
+            <div class="about__photo-glow" aria-hidden="true"></div>
+          </div>
+          <!-- Badge sobreposto -->
+          <div class="about__badge">
+            <div class="pulse-dot pulse-dot--green" aria-hidden="true"></div>
+            <span>Disponível para projetos</span>
+          </div>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="about__content">
+          <div class="about__header">
+            <h2 class="about__name">Ítalo Araújo</h2>
+            <p class="about__role">Gestor de Marketing & Tráfego Pago</p>
+          </div>
+
+          <p class="about__bio">
+            Especialista em marketing digital com foco em performance e resultados concretos. Comecei como designer e
+            evoluí para a gestão de tráfego — unindo criatividade com dados para gerar crescimento real.
+          </p>
+          <p class="about__bio">
+            Trabalho com negócios que querem escalar de verdade. Minha abordagem combina <strong>análise de
+              dados</strong>, <strong>criatividade estratégica</strong> e <strong>execução precisa</strong>.
+          </p>
+
+          <!-- Mini stats -->
+          <div class="about__stats">
+            <div class="about__stat">
+              <strong>+2</strong>
+              <span>Anos de experiência</span>
+            </div>
+            <div class="about__stat-sep" aria-hidden="true"></div>
+            <div class="about__stat">
+              <strong>300%</strong>
+              <span>ROI médio gerado</span>
+            </div>
+            <div class="about__stat-sep" aria-hidden="true"></div>
+            <div class="about__stat">
+              <strong>150+</strong>
+              <span>Leads qualificados</span>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="about__skills-wrap">
+            <span class="about__skills-label">Especialidades</span>
+            <div class="about__skills">
+              <span class="skill-tag">Meta Ads</span>
+              <span class="skill-tag">Google Ads</span>
+              <span class="skill-tag">Copywriting</span>
+              <span class="skill-tag">Funil de Vendas</span>
+              <span class="skill-tag">Analytics</span>
+              <span class="skill-tag">Design</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SERVIÇOS
+       ======================================== -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="eyebrow reveal-up">
+        <span class="eyebrow__icon" aria-hidden="true">🚀</span>
+        <span>Serviços</span>
+      </div>
+      <h2 class="section-title reveal-up">O que eu faço<br><span class="accent">pelo seu negócio</span></h2>
+
+      <div class="services__grid">
+
+        <article class="service-card reveal-up" data-delay="0.05">
+          <div class="service-card__inner">
+            <div class="service-card__header">
+              <span class="service-card__num">01</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+            </div>
+            <h3>Gestão de Tráfego</h3>
+            <p>Anúncios no Meta e Google que realmente convertem. Segmentação precisa, criativos que param o scroll e
+              ROI monitorado em tempo real.</p>
+            <ul class="service-card__list" role="list">
+              <li>Meta Ads (Facebook & Instagram)</li>
+              <li>Google Ads & YouTube</li>
+              <li>Otimização contínua de campanhas</li>
+            </ul>
+          </div>
+          <div class="service-card__glow" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card service-card--featured reveal-up" data-delay="0.1">
+          <span class="service-card__badge">Mais procurado</span>
+          <div class="service-card__inner">
+            <div class="service-card__header">
+              <span class="service-card__num">02</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24">
+                  <path
+                    d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+                </svg>
+              </div>
+            </div>
+            <h3>Estratégia de Marketing</h3>
+            <p>Planejamento completo do seu marketing. Do posicionamento ao plano de ação — tudo estruturado para
+              crescimento sustentável.</p>
+            <ul class="service-card__list" role="list">
+              <li>Posicionamento de marca</li>
+              <li>Funil de vendas completo</li>
+              <li>Calendário editorial</li>
+            </ul>
+          </div>
+          <div class="service-card__glow service-card__glow--featured" aria-hidden="true"></div>
+        </article>
+
+        <article class="service-card reveal-up" data-delay="0.15">
+          <div class="service-card__inner">
+            <div class="service-card__header">
+              <span class="service-card__num">03</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+            </div>
+            <h3>Otimização de Conversão</h3>
+            <p>Transformo visitantes em compradores. Análise de dados, testes A/B e ajustes que aumentam sua taxa de
+              conversão.</p>
+            <ul class="service-card__list" role="list">
+              <li>Análise de funil</li>
+              <li>Testes A/B</li>
+              <li>Otimização de landing pages</li>
+            </ul>
+          </div>
+          <div class="service-card__glow" aria-hidden="true"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       RESULTADOS
+       ======================================== -->
+  <section class="results section" id="results">
+    <div class="container">
+
+      <div class="results__header">
+        <div class="eyebrow reveal-up">
+          <span class="eyebrow__icon" aria-hidden="true">📊</span>
+          <span>Resultados</span>
+        </div>
+        <h2 class="section-title reveal-up">Números que<br><span class="accent">falam por si</span></h2>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card reveal-up" data-delay="0.04">
+          <div class="metric-card__icon-wrap" aria-hidden="true">📈</div>
+          <div class="metric-card__value">
+            <span class="metric-card__num" data-count="300">0</span>
+            <span class="metric-card__sym">%</span>
+          </div>
+          <span class="metric-card__label">Aumento médio de ROI</span>
+          <div class="metric-card__bar">
+            <div class="metric-card__bar-fill" data-pct="85"></div>
+          </div>
+        </div>
+
+        <div class="metric-card reveal-up" data-delay="0.1">
+          <div class="metric-card__icon-wrap" aria-hidden="true">🎯</div>
+          <div class="metric-card__value">
+            <span class="metric-card__num" data-count="150">0</span>
+            <span class="metric-card__sym">+</span>
+          </div>
+          <span class="metric-card__label">Leads qualificados gerados</span>
+          <div class="metric-card__bar">
+            <div class="metric-card__bar-fill" data-pct="75"></div>
+          </div>
+        </div>
+
+        <div class="metric-card reveal-up" data-delay="0.16">
+          <div class="metric-card__icon-wrap" aria-hidden="true">💰</div>
+          <div class="metric-card__value">
+            <span class="metric-card__num" data-count="3">0</span>
+            <span class="metric-card__sym">x</span>
+          </div>
+          <span class="metric-card__label">Escala média de faturamento</span>
+          <div class="metric-card__bar">
+            <div class="metric-card__bar-fill" data-pct="70"></div>
+          </div>
+        </div>
+
+        <div class="metric-card reveal-up" data-delay="0.22">
+          <div class="metric-card__icon-wrap" aria-hidden="true">⚡</div>
+          <div class="metric-card__value">
+            <span class="metric-card__num" data-count="48">0</span>
+            <span class="metric-card__sym">h</span>
+          </div>
+          <span class="metric-card__label">Para primeiros resultados</span>
+          <div class="metric-card__bar">
+            <div class="metric-card__bar-fill" data-pct="60"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimentos -->
+      <div class="proof-section reveal-up" data-delay="0.1">
+
+        <div class="proof-section__header">
+          <div class="eyebrow">
+            <span class="eyebrow__icon" aria-hidden="true">💬</span>
+            <span>Depoimentos</span>
+          </div>
+          <div class="proof-controls">
+            <button class="proof-btn proof-btn--prev" aria-label="Anterior">
+              <svg viewBox="0 0 16 16" fill="none" width="14" aria-hidden="true">
+                <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="proof-dots"></div>
+            <button class="proof-btn proof-btn--next" aria-label="Próximo">
+              <svg viewBox="0 0 16 16" fill="none" width="14" aria-hidden="true">
+                <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="proof-carousel">
+          <div class="proof-track">
+            <article class="proof-card">
+              <div class="proof-card__quote" aria-hidden="true">"</div>
+              <div class="proof-card__stars" aria-label="5 estrelas">★★★★★</div>
+              <p>Trabalhei com o Ítalo por 3 meses e o resultado foi incrível. Saímos de zero para mais de 80 leads por
+                semana. Ele entendeu meu negócio de verdade e montou uma estratégia que realmente funcionou.</p>
+              <div class="proof-card__author">
+                <div class="proof-card__avatar" aria-hidden="true">JM</div>
+                <div>
+                  <strong>João Martins</strong>
+                  <span>CEO, Studio Martins</span>
+                </div>
+              </div>
+            </article>
+            <article class="proof-card">
+              <div class="proof-card__quote" aria-hidden="true">"</div>
+              <div class="proof-card__stars" aria-label="5 estrelas">★★★★★</div>
+              <p>Eu investia em anúncios e não via retorno. Com a gestão do Ítalo, em 2 semanas já tinha resultados
+                concretos. ROI triplicou no primeiro mês. Recomendo sem hesitar.</p>
+              <div class="proof-card__author">
+                <div class="proof-card__avatar" aria-hidden="true">CS</div>
+                <div>
+                  <strong>Carla Santos</strong>
+                  <span>Proprietária, Clínica Estética CS</span>
+                </div>
+              </div>
+            </article>
+            <article class="proof-card">
+              <div class="proof-card__quote" aria-hidden="true">"</div>
+              <div class="proof-card__stars" aria-label="5 estrelas">★★★★★</div>
+              <p>O Ítalo mudou completamente a forma como meu negócio aparece online. Em 45 dias o faturamento cresceu
+                40%. Atendimento rápido e estratégia certeira.</p>
+              <div class="proof-card__author">
+                <div class="proof-card__avatar" aria-hidden="true">RM</div>
+                <div>
+                  <strong>Rafael Moura</strong>
+                  <span>Fundador, Academia FitPro</span>
+                </div>
+              </div>
+            </article>
+            <article class="proof-card">
+              <div class="proof-card__quote" aria-hidden="true">"</div>
+              <div class="proof-card__stars" aria-label="5 estrelas">★★★★★</div>
+              <p>Profissional excepcional. Clareza no planejamento, execução impecável. Os anúncios que o Ítalo criou
+                geraram mais leads em um mês do que todo o ano anterior.</p>
+              <div class="proof-card__author">
+                <div class="proof-card__avatar" aria-hidden="true">AL</div>
+                <div>
+                  <strong>Amanda Lima</strong>
+                  <span>Diretora, Imobiliária Prime</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================
+       CTA FINAL
+       ======================================== -->
+  <section class="cta-section section" id="contact">
+    <div class="cta-section__mesh" aria-hidden="true"></div>
+    <div class="container">
+      <div class="cta-section__inner reveal-up">
+        <div class="cta-section__badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Chega de deixar dinheiro na mesa</span>
+        </div>
+        <h2 class="cta-section__title">Pronto para<br><span class="accent">escalar de vez?</span></h2>
+        <div class="cta-section__urgency">
+          <span class="pulse-dot pulse-dot--green" aria-hidden="true"></span>
+          <span>Apenas <span class="cta-section__vagas">3</span> vagas disponíveis este mês</span>
+        </div>
+        <p class="cta-section__sub">Me chama no WhatsApp agora. Vamos conversar sobre o seu negócio e montar a
+          estratégia certa pra você.</p>
+        <a href="https://wa.me/5586999034530?text=Ol%C3%A1%20%C3%8Dtalo!%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
+          class="btn btn--primary btn--large btn--wpp" target="_blank" rel="noopener noreferrer"
+          aria-label="Falar com Ítalo no WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          <span>Falar no WhatsApp agora</span>
+        </a>
+        <span class="cta-section__note">Respondo em até 1 hora · Sem compromisso</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       FOOTER
+       ======================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo" aria-label="Ítalo Araújo - Início">
+            <span class="nav__logo-ia">IA</span><span class="nav__logo-dot">.</span>
+          </a>
+          <p>Ítalo Araújo — Gestor de Marketing</p>
+        </div>
+        <nav class="footer__links" aria-label="Links do rodapé">
+          <a href="#about">Sobre</a>
+          <a href="#services">Serviços</a>
+          <a href="#results">Resultados</a>
+          <a href="https://wa.me/5586999034530" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Ítalo Araújo. Todos os direitos reservados.</span>
+        <span class="footer__made">Feito por <a href="https://portifolio-eddy.vercel.app" target="_blank"
+            rel="noopener noreferrer" class="footer__credit">Eddy Code</a></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- WhatsApp flutuante -->
+  <div class="wpp-float">
+    <span class="wpp-float__tooltip">Falar no WhatsApp</span>
+    <a href="https://wa.me/5586999034530?text=Ol%C3%A1%20%C3%8Dtalo!%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
+      class="wpp-float__btn" target="_blank" rel="noopener noreferrer" aria-label="Falar com Ítalo no WhatsApp">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- ========== JS MODULAR ========== -->
+  <!-- type="module" implica defer automaticamente + escopo isolado -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

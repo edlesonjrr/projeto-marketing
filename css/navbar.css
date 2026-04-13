@@ -1,0 +1,194 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease, transform 0.35s ease;
+}
+
+.nav--scrolled {
+  background: rgba(6, 6, 8, 0.92);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  padding: 0.8rem 0;
+  border-bottom-color: var(--clr-border);
+}
+
+.nav--hidden {
+  transform: translateY(-100%);
+}
+
+.nav__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  transition: opacity var(--dur-fast);
+}
+
+.nav__logo:hover {
+  opacity: 0.8;
+}
+
+.nav__logo-ia {
+  color: var(--clr-text);
+}
+
+.nav__logo-dot {
+  color: var(--clr-accent);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+}
+
+/* Underline deslizante */
+.nav__indicator {
+  position: absolute;
+  bottom: -4px;
+  height: 1px;
+  background: var(--clr-accent);
+  transition: left 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(232, 255, 0, 0.5);
+}
+
+.nav__link {
+  font-family: var(--font-head);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-2);
+  position: relative;
+  transition: color var(--dur-fast);
+  padding-bottom: 4px;
+}
+
+.nav__link:hover {
+  color: var(--clr-text);
+}
+
+.nav__link--active {
+  color: var(--clr-text);
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--clr-accent);
+  color: #000 !important;
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.55rem 1.3rem;
+  border-radius: var(--radius-xs);
+  cursor: none;
+  transition: background var(--dur-fast), transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.nav__cta:hover {
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232, 255, 0, 0.25);
+}
+
+.nav__cta svg {
+  transition: transform var(--dur-fast);
+}
+
+.nav__cta:hover svg {
+  transform: translateX(2px);
+}
+
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: none;
+  padding: 6px;
+}
+
+.nav__burger-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav__burger-lines span {
+  display: block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--clr-text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav__burger--open .nav__burger-lines span:nth-child(1) {
+  transform: rotate(45deg) translate(4.7px, 4.7px);
+}
+
+.nav__burger--open .nav__burger-lines span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav__burger--open .nav__burger-lines span:nth-child(3) {
+  transform: rotate(-45deg) translate(4.7px, -4.7px);
+}
+
+.nav__mobile {
+  display: none;
+  flex-direction: column;
+  background: rgba(6, 6, 8, 0.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--clr-border);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s var(--ease-out);
+}
+
+.nav__mobile--open {
+  max-height: 320px;
+}
+
+.nav__mobile a {
+  padding: 1rem clamp(1.25rem, 5vw, 2.5rem);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-text-2);
+  border-bottom: 1px solid var(--clr-border);
+  transition: color var(--dur-fast), padding-left 0.25s, background var(--dur-fast);
+}
+
+.nav__mobile a:hover {
+  color: var(--clr-accent);
+  padding-left: 2.5rem;
+  background: var(--clr-accent-g2);
+}
+
+.nav__mobile .nav__mobile-cta {
+  color: var(--clr-accent) !important;
+  font-weight: 700;
+}

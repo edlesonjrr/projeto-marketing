@@ -1,0 +1,308 @@
+/* ============================================================
+   RESPONSIVE.CSS
+   Mobile-first: breakpoints em ordem crescente
+   Base:   < 480px  (mobile pequeno)
+   sm:     480px+
+   md:     680px+
+   lg:     820px+
+   xl:     960px+
+   2xl:   1200px+
+   ============================================================ */
+
+/* ========== BASE MOBILE (< 480px) ========== */
+
+/* Tipografia */
+h1 {
+  font-size: clamp(2.8rem, 14vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+}
+
+/* Botões: largura total no mobile */
+.hero__actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Hero stats: compacto */
+.hero__stats {
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+}
+
+.hero__stat-sep {
+  height: 28px;
+}
+
+/* About: fallback menor */
+.about__photo-fallback span {
+  font-size: 5rem;
+}
+
+/* Services cards */
+.service-card__inner {
+  padding: 1.5rem;
+}
+
+/* CTA title */
+.cta-section__title {
+  font-size: clamp(2.2rem, 12vw, 3rem);
+}
+
+/* Metrics cards: compactos */
+.metric-card {
+  padding: 1.2rem 1rem;
+}
+
+/* Footer: coluna única */
+.footer__bottom {
+  flex-direction: column;
+}
+
+/* ========== SM (480px+) ========== */
+@media (min-width: 480px) {
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Hero actions: flex-row novamente */
+  .hero__actions .btn {
+    width: auto;
+  }
+}
+
+/* ========== MD (680px+) ========== */
+@media (min-width: 680px) {
+
+  /* Proof/depoimentos: 2 colunas */
+  .proof-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ========== LG (820px+) ========== */
+@media (min-width: 820px) {
+
+  /* Navbar: mostrar links, esconder burger */
+  .nav__links {
+    display: flex;
+  }
+
+  .nav__burger {
+    display: none;
+  }
+
+  .nav__mobile {
+    display: none !important;
+  }
+
+  /* Solution: 2 colunas */
+  .solution__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Services: 1 coluna → 3 colunas (acima de 900) */
+}
+
+/* ========== XL (960px+) ========== */
+@media (min-width: 960px) {
+
+  /* Hero: mostrar painéis laterais */
+  .hero__split {
+    grid-template-columns: 1fr 520px 1fr;
+  }
+
+  .hero__panel {
+    display: block;
+  }
+
+  /* Hero center: padding ajustado */
+  .hero__center {
+    min-height: auto;
+  }
+
+  /* Hero actions: flex-row */
+  .hero__actions {
+    flex-direction: row;
+  }
+}
+
+/* ========== 2XL (1200px+) ========== */
+@media (min-width: 1200px) {
+
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Services: 3 colunas */
+  .services__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   OVERRIDES PARA MAX-WIDTH (estilos que REDUZEM em telas pequenas)
+   Abordagem: declarar no componente + sobrescrever aqui com min-width
+   ============================================================ */
+
+/* Abaixo de 960px: hero em coluna única */
+@media (max-width: 959px) {
+
+  .hero__split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding-top: 0;
+  }
+
+  .hero__panel {
+    display: none;
+  }
+
+  .hero__center {
+    min-height: 100svh;
+    min-height: 100vh;
+    padding: clamp(5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2.5rem) clamp(3rem, 5vw, 4rem);
+  }
+
+  .hero__logo-wrap {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Abaixo de 900px: services 1 coluna */
+@media (max-width: 899px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Abaixo de 820px: navbar mobile */
+@media (max-width: 819px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__burger {
+    display: flex;
+  }
+
+  .nav__mobile {
+    display: flex;
+  }
+
+  .solution__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Abaixo de 680px: depoimentos 1 coluna */
+@media (max-width: 679px) {
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Abaixo de 480px: específicos */
+@media (max-width: 479px) {
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero__stats {
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .stat-sep {
+    height: 28px;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+  }
+}
+
+/* ========== NOVOS ELEMENTOS RESPONSIVOS ========== */
+
+/* WhatsApp flutuante: menor no mobile */
+@media (max-width: 479px) {
+  .wpp-float {
+    bottom: 1.2rem;
+    right: 1.2rem;
+  }
+
+  .wpp-float__btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .wpp-float__btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wpp-float__tooltip {
+    display: none;
+  }
+}
+
+/* Métricas: 1 coluna no mobile pequeno */
+@media (max-width: 479px) {
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Pain cards: 1 coluna no mobile */
+@media (max-width: 479px) {
+  .pain-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Proof carousel: ajuste de altura */
+@media (max-width: 679px) {
+  .proof-track {}
+
+  .proof-card {
+    flex: 0 0 100%;
+  }
+}
+
+/* Nav indicator: esconder no mobile */
+@media (max-width: 819px) {
+  .nav__indicator {
+    display: none;
+  }
+}
+
+/* Funnel card: padding menor no mobile */
+@media (max-width: 479px) {
+  .funnel {
+    padding: 1rem;
+  }
+
+  .funnel__step {
+    padding: 0.8rem;
+  }
+}
+
+/* CTA urgency: wrap no mobile */
+@media (max-width: 479px) {
+  .cta-section__urgency {
+    font-size: 0.65rem;
+  }
+}
